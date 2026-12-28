@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KG News</string>
+    <string name="title_activity_main">KG News</string>
+    <string name="package_name">com.kgnews.app</string>
+    <string name="custom_url_scheme">com.kgnews.app</string>
+</resources>
