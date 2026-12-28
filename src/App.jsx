@@ -76,7 +76,9 @@ export default function App() {
     const off = () => setOffline(true);
     window.addEventListener("online", on);
     window.addEventListener("offline", off);
-    return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); };
+    const pullText = isRefreshing ? "သတင်းအသစ်များ ရှာဖွေနေသည်..." : pullY > 60 ? "လွှတ်လိုက်ပါ..." : "ဆွဲချ၍ သတင်းအသစ်ရယူရန်...";
+
+  return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); };
   }, []);
 
   useEffect(() => { localStorage.setItem("dark", dark ? "1" : "0"); }, [dark]);
@@ -294,7 +296,9 @@ export default function App() {
 
   // Lock screen
   if (!unlocked) {
-    return (
+    const pullText = isRefreshing ? "သတင်းအသစ်များ ရှာဖွေနေသည်..." : pullY > 60 ? "လွှတ်လိုက်ပါ..." : "ဆွဲချ၍ သတင်းအသစ်ရယူရန်...";
+
+  return (
       <div style={{ background: bg, color: text }} className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center p-4">
         <div className="absolute top-4 right-4">
           <button onClick={() => setDark((d) => !d)} className="p-2">{dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}</button>
@@ -351,7 +355,9 @@ export default function App() {
     }
     const readMin = Math.max(1, Math.round((reading.content || "").length / 800));
     const isSaved = bookmarkedIds.has(reading.id);
-    return (
+    const pullText = isRefreshing ? "သတင်းအသစ်များ ရှာဖွေနေသည်..." : pullY > 60 ? "လွှတ်လိုက်ပါ..." : "ဆွဲချ၍ သတင်းအသစ်ရယူရန်...";
+
+  return (
       <div ref={readerRef} onScroll={handleScroll} style={{ background: bg, color: text, minHeight: "100vh", overflowY: "auto" }} className="p-4 pb-20">
         <div className="fixed top-0 left-0 h-0.5 z-50" style={{ width: progress + "%", background: accent }}></div>
         <div className={"sticky top-0 z-40 flex items-center justify-between py-2 mb-3 " + glass}>
@@ -378,6 +384,8 @@ export default function App() {
       </div>
     );
   }
+
+  const pullText = isRefreshing ? "သတင်းအသစ်များ ရှာဖွေနေသည်..." : pullY > 60 ? "လွှတ်လိုက်ပါ..." : "ဆွဲချ၍ သတင်းအသစ်ရယူရန်...";
 
   return (
     <div style={{ background: bg, color: text, minHeight: "100vh" }} className="pb-16">
@@ -427,7 +435,9 @@ export default function App() {
         {filtered.map((a, idx) => {
           const isSaved = bookmarkedIds.has(a.id);
           const isTop = idx === 0 && category === "all" && !query && bottomTab !== "saved";
-          return (
+          const pullText = isRefreshing ? "သတင်းအသစ်များ ရှာဖွေနေသည်..." : pullY > 60 ? "လွှတ်လိုက်ပါ..." : "ဆွဲချ၍ သတင်းအသစ်ရယူရန်...";
+
+  return (
             <article key={a.id} className="px-4 py-4 cursor-pointer transition-all active:opacity-70" onClick={() => openArticle(a)}>
               {isTop && <div className="text-[10px] font-semibold uppercase tracking-wider mb-1" style={{ color: accent }}>ထိပ်တန်းသတင်း • {a.source}</div>}
               <div className="flex items-center justify-between mb-1.5">
